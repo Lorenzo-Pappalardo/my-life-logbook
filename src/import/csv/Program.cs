@@ -25,7 +25,7 @@ try
         return 1;
     }
 
-    var outputDirectory = "../../import/entries";
+    var outputDirectory = "../entries";
     if (!Directory.Exists(outputDirectory))
         Directory.CreateDirectory(outputDirectory);
 
@@ -39,7 +39,6 @@ try
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
     };
     DateOnly today = DateOnly.FromDateTime(DateTime.Now);
-    using FileStream errorOutputFile = File.Create(Path.Combine(outputDirectory, $"error_from_csv-{today.Year}_{today.Month}_{today.Day}.json"));
 
     if (debugEnabled)
     {
@@ -52,7 +51,12 @@ try
             Console.ResetColor();
         }
     }
-    await JsonSerializer.SerializeAsync(errorOutputFile, errors, jsonSerializerOptions);
+
+    if (errors.Count > 0)
+    {
+        using FileStream errorOutputFile = File.Create(Path.Combine(outputDirectory, $"error_from_csv-{today.Year}_{today.Month}_{today.Day}.json"));
+        await JsonSerializer.SerializeAsync(errorOutputFile, errors, jsonSerializerOptions);
+    }
 
     using FileStream outputFile = File.Create(Path.Combine(outputDirectory, $"from_csv-{today.Year}_{today.Month}_{today.Day}.json"));
     await JsonSerializer.SerializeAsync(outputFile, experiences, jsonSerializerOptions);
