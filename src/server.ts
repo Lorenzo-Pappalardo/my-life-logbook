@@ -27,6 +27,22 @@ const db = getDbConnection();
  * ```
  */
 
+app.get('/api/export', async (req, res) => {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+
+    const sql = `.headers on\n\
+.mode csv\n\
+.nullvalue "NULL"\n\
+.output "export-${year}-${month}-${day}.csv"\n\
+.separator "|"\n\
+select * from logbook;\n`;
+
+    res.status(200).send(sql);
+});
+
 app.post('/api/import', async (req, res) => {
     let { f: filename } = req.body as { f: string };
 

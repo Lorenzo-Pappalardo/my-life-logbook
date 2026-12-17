@@ -61,7 +61,17 @@ It relies on Drizzle ORM and Turso DB ([docs here](https://orm.drizzle.team/docs
 ### Import
 
 ```powershell
-Invoke-WebRequest -Uri "http://localhost:4200/api/import" -Method POST -ContentType "application/json" -Body '{"f":"from_csv-2026_11_27.json"}'
+Invoke-WebRequest -Uri "http://localhost:4200/api/import" -Method POST -ContentType "application/json" -Body '{"f":"from_csv-2026_11_27.json"}
+```
+
+### Export
+
+```powershell
+(Invoke-WebRequest -Uri "http://localhost:4200/api/export").Content | Set-Clipboard
+```
+
+```powershell
+sqlite3.exe .\db\mll-db.sqlite
 ```
 
 ## Additional Resources

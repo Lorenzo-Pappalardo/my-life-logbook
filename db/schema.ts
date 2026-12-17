@@ -1,7 +1,8 @@
 import { int, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { prettifyDate } from './prettify-date';
 
-export const logbookTable = sqliteTable('logbook', {
+export const tableName = 'logbook';
+export const logbookTable = sqliteTable(tableName, {
     id: int().primaryKey({ autoIncrement: true }),
     title: text().notNull(),
     description: text(),
