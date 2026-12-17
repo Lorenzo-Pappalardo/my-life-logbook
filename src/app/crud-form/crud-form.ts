@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { AfterViewInit, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { unprettifyDate } from '../../../db/prettify-date';
@@ -12,7 +12,7 @@ import { contexts } from './crud-form.model';
     styleUrl: './crud-form.css',
     templateUrl: './crud-form.html'
 })
-export class CrudForm implements OnInit, OnDestroy {
+export class CrudForm implements OnInit, AfterViewInit, OnDestroy {
     #activatedRoute = inject(ActivatedRoute);
     #router = inject(Router);
     #db = inject(Db);
@@ -53,7 +53,13 @@ export class CrudForm implements OnInit, OnDestroy {
         }
     }
 
+    public ngAfterViewInit() {
+        window.addEventListener('beforeunload', this.beforeUnloadHandler);
+    }
+
     public ngOnDestroy() {
+        window.removeEventListener('beforeunload', this.beforeUnloadHandler);
+
         if (this.#intervalId !== undefined) {
             clearInterval(this.#intervalId);
         }
@@ -73,6 +79,10 @@ export class CrudForm implements OnInit, OnDestroy {
         this.#db.deleteEntry(Number(this.id)).subscribe(() => {
             this.#router.navigate(['']);
         });
+    }
+
+    private beforeUnloadHandler(event: Event) {
+        event.preventDefault();
     }
 
     private getEntryPayload(): LogbookTableCreate {
